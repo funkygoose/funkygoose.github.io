@@ -57,31 +57,44 @@ function toggleModal() {
   document.body.classList += " modal--open";
 }
 
-//OWL CAROUSEL
-
-const carousel = document.getElementById('carousel');
-const slides = carousel.querySelectorAll('.slide');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-
+const projects = document.querySelector("#projects");
+const slides = projects.querySelectorAll(".project__carousel");
+const [previous, next] = projects.querySelectorAll(".carousel__controls button");
+const statusText = projects.querySelector('[role="status"]');
 let currentSlide = 0;
 
-function nextSlide() {
-  currentSlide++;
-  if (currentSlide === slides.length) {
-    currentSlide = 0;
-  }
-  carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+function showProject(index) {
+  currentSlide = (index + slides.length) % slides.length;
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== currentSlide;
+  });
+  statusText.textContent = `${currentSlide + 1} / ${slides.length}`;
 }
 
-function prevSlide() {
-  currentSlide--;
-  if (currentSlide < 0) {
-    currentSlide = slides.length - 1;
+previous.addEventListener("click", () => showProject(currentSlide - 1));
+next.addEventListener("click", () => showProject(currentSlide + 1));
+projects.addEventListener("keydown", (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    const button = event.key === "ArrowLeft" ? previous : next;
+    button.focus();
+    button.click();
   }
-  carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
-}
+});
 
-nextBtn.addEventListener('click', nextSlide);
-prevBtn.addEventListener('click', prevSlide);
+const carousel = projects.querySelector(".carousel");
+let startTouch;
+carousel.addEventListener("touchstart", (event) => {
+  startTouch = event.touches.length === 1 ? event.touches[0] : null;
+});
+carousel.addEventListener("touchend", (event) => {
+  if (!startTouch) return;
+  const dx = event.changedTouches[0].clientX - startTouch.clientX;
+  const dy = event.changedTouches[0].clientY - startTouch.clientY;
+  if (Math.abs(dx) > Math.max(50, Math.abs(dy))) {
+    showProject(currentSlide + (dx < 0 ? 1 : -1));
+  }
+});
 
+showProject(0);

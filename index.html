@@ -5,13 +5,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Uriel Banuelos</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <link rel="icon" href="/asset/e.png" type="image/x-icon" />
     <script
       src="https://kit.fontawesome.com/de3594b78a.js"
       crossorigin="anonymous"
     ></script>
-    <script src="index.js"></script>
+    <script defer src="index.js?v=2"></script>
     <script
       type="text/javascript"
       src="https://cdn.emailjs.com/sdk/2.3.2/email.min.js"
@@ -236,7 +236,7 @@
       <img src="./asset/circle.svg" class="shape shape--7" alt="" />
       <img src="./asset/semi circle.svg" class="shape shape--8" alt="" />
     </section>
-    <section id="projects">
+    <section id="projects" aria-label="Projects" aria-roledescription="carousel">
       <div class="container">
         <div class="row">
           <h1 class="section__title">
@@ -476,6 +476,11 @@
             </li>
             
           </ul>
+          <div class="carousel__controls">
+            <button type="button" aria-label="Previous project">←</button>
+            <span role="status"></span>
+            <button type="button" aria-label="Next project">→</button>
+          </div>
         </div>
       </div>
     </section>
