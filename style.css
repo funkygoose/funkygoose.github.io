@@ -392,23 +392,46 @@ nav {
 }
 
 .modal__language:hover .language__name {
-  transform: scale(1);
-}
-
-.modal__language:hover {
-  filter: brightness(80%);
-  transform: scale(0.9);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .language__name {
   position: absolute;
-  bottom: -10px;
-  transform: scale(0);
-  transition: all 300ms ease;
+  top: calc(100% - 10px);
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #242424;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 200ms, transform 200ms;
 }
 
 .modal__language--img {
   width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform 200ms, filter 200ms;
+}
+
+.modal__language--img[src*="tailwind"] {
+  --icon-size: 1.35;
+}
+
+.modal__language--img[src$="redux.svg"] {
+  --icon-size: 1.1;
+}
+
+.modal__language--img {
+  scale: var(--icon-size, 1);
+}
+
+.modal__language:hover .modal__language--img {
+  transform: translateY(-4px) scale(1.08);
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 18%));
 }
 
 .modal__contact {
@@ -500,6 +523,10 @@ nav {
 }
 
 .modal__exit {
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
   position: absolute;
   top: 30px;
   right: 40px;
@@ -794,10 +821,7 @@ footer {
   .header__para {
     font-size: 18px;
   }
-  .nav__link:nth-child(1) {
-    display: none;
-    
-  }
+
   .project__description--para {
     display: none;
   }
@@ -826,4 +850,47 @@ footer {
 
 body.dark-theme #personal-logo {
   filter: brightness(0) invert(1);
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .nav__link--anchor,
+  .social__link,
+  .project__description--link,
+  .footer__social--link,
+  .scroll {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav__link { margin: 0 3px; }
+  .nav__link--anchor { font-size: 14px; }
+  .social__link { font-size: 19px; }
+  .mail__btn {
+    width: 54px;
+    height: 54px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .modal__exit { top: 8px; right: 8px; }
+  .form__submit { border-radius: 24px; font-size: 17px; }
+  .input { font-size: 16px; }
+  .carousel__controls button { width: 50px; height: 50px; }
+  .carousel__controls { padding-bottom: 84px; }
+  .social__link, .carousel__controls button {
+    box-shadow: inset 0 1px 2px #ffffff73, 0 4px 10px #154ec32b;
+  }
+
+  button, a { touch-action: manipulation; }
+  button:active, .social__link:active { scale: .94; }
+  .shape { pointer-events: none; }
+}
+
+@media (max-width: 380px) {
+  nav { padding: 0 10px; }
+  .nav__link { margin: 0 2px; }
+  .nav__link--anchor { font-size: 13px; }
 }

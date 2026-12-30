@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Uriel Banuelos</title>
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <link rel="icon" href="/asset/e.png" type="image/x-icon" />
     <script
       src="https://kit.fontawesome.com/de3594b78a.js"
@@ -50,13 +50,13 @@
               href="#"
               class="nav__link--anchor link__hover-effect link__hover-effect--black"
               >Contact</a
-            >`
+            >
           </li>
           <li class="nav__link click" onclick="toggleContrast()">
             <a
               href="#"
               class="nav__link--anchor link__hover-effect link__hover-effect--black"
-              ><i class="fa-solid fa-circle-half-stroke"></i
+              aria-label="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke"></i
             ></a>
           </li>
         </ul>
@@ -68,7 +68,7 @@
           <h1 class="title blue">I'm Uriel.</h1>
           <p class="header__para">
             I'm a
-            <b class="blue"> Frontend Developer </b> passionate about
+            <b class="blue"> Software Engineer </b> passionate about
             building web applications with great user experiences.
             <br />
             Here's a bit more
@@ -78,32 +78,30 @@
             <a
               href="https://www.linkedin.com/in/uriel-banuelos/"
               target="_blank"
-              class="social__link click"
+              class="social__link click" aria-label="LinkedIn"
             >
               <i class="fa-brands fa-linkedin-in"></i>
             </a>
             <a
               href="https://github.com/funkygoose"
               target="_blank"
-              class="social__link click"
+              class="social__link click" aria-label="GitHub"
             >
               <i class="fa-brands fa-github"></i>
             </a>
             <a
-              href="./asset/urielBanuelos.pdf"
+              href="./asset/urielBanuelos.pdf?v=2"
               target="_blank"
-              class="social__link click"
+              class="social__link click" aria-label="Résumé"
             >
               <i class="fa-solid fa-file-pdf"></i>
             </a>
           </div>
         </div>
       </header>
-      <a href="#">
-        <button class="mail__btn click" onclick="toggleModal()">
-          <i class="fa-solid fa-envelope"></i>
-        </button>
-      </a>
+      <button type="button" class="mail__btn click" aria-label="Contact me" onclick="toggleModal()">
+        <i class="fa-solid fa-envelope"></i>
+      </button>
       <a href="#projects" class="scroll">
         <div class="scroll__icon click"></div>
       </a>
@@ -111,23 +109,17 @@
         <div class="modal__half modal__about">
           <h3 class="modal__title">Here's a bit about me.</h3>
           <h4 class="modal__sub-title modal__sub-title--about">
-            Junior Frontend Developer
+            Software Engineer
           </h4>
           <p class="modal__para">
-            Im a <b class="blue"> Frontend Developer</b> with
-            a strong passion for developing websites with
-            <b class="blue">great user experiences.</b>
-            <br />
-            I'm currently working on continuing to expand my skillset. Learning cloud based software such as AWS, Azure, etc.
-            I love collabrating with 
-            <b class="blue">talented</b> teams to create
-            <b class="blue"> amazing</b> user experiences.
+            I build web apps with <b class="blue">React and Next.js</b>.
+            My personal projects include a searchable book library and a movie directory.
           </p>
           <div class="modal__languages">
             <figure class="modal__language">
               <img
                 class="modal__language--img"
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/HTML5_Badge.svg/240px-HTML5_Badge.svg.png"
+                src="./asset/html5.svg"
                 alt=""
               />
               <span class="language__name">HTML</span>
@@ -191,7 +183,7 @@
           </div>
         </div>
         <div class="modal__half modal__contact">
-          <i class="fas fa-times modal__exit click" onclick="toggleModal()"></i>
+          <button type="button" class="modal__exit click" aria-label="Close" onclick="toggleModal()">×</button>
           <h3 class="modal__title modal__title--contact">Let's have a chat!</h3>
           <h4 class="modal__sub-title modal__sub-title--contact">
             I'm currently open to new opportunitiies.
@@ -240,7 +232,7 @@
       <div class="container">
         <div class="row">
           <h1 class="section__title">
-            Here are some of my <span class="blue">projects</span>
+            Personal <span class="blue">projects</span>
           </h1>
           <ul class="project__list carousel">
             <!-- Project 1 -->
@@ -513,7 +505,7 @@
             >
               Contact            </a>
             <a
-              href="./asset/urielBanuelos.pdf"
+              href="./asset/urielBanuelos.pdf?v=2"
               target="_blank"
               class="footer__social--link link__hover-effect link__hover-effect--white"
             >
