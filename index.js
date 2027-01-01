@@ -61,6 +61,22 @@ const projects = document.querySelector("#projects");
 const slides = projects.querySelectorAll(".project__carousel");
 const [previous, next] = projects.querySelectorAll(".carousel__controls button");
 const statusText = projects.querySelector('[role="status"]');
+const progress = projects.querySelector(".project__progress");
+const zoom = projects.querySelector(".project__zoom");
+const screenshot = zoom.querySelector("img");
+
+projects.querySelectorAll(".project__preview").forEach((preview) => {
+  preview.addEventListener("click", () => {
+    const image = preview.querySelector("img");
+    screenshot.src = image.src;
+    screenshot.alt = image.alt;
+    zoom.showModal();
+  });
+});
+zoom.addEventListener("click", (event) => {
+  if (event.target === zoom) zoom.close();
+});
+
 let currentSlide = 0;
 
 function showProject(index) {
@@ -68,13 +84,14 @@ function showProject(index) {
   slides.forEach((slide, i) => {
     slide.hidden = i !== currentSlide;
   });
+  progress.style.setProperty("--progress", (currentSlide + 1) / slides.length);
   statusText.textContent = `${currentSlide + 1} / ${slides.length}`;
 }
 
 previous.addEventListener("click", () => showProject(currentSlide - 1));
 next.addEventListener("click", () => showProject(currentSlide + 1));
 projects.addEventListener("keydown", (event) => {
-  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (zoom.open || event.altKey || event.metaKey || event.ctrlKey) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
     const button = event.key === "ArrowLeft" ? previous : next;
